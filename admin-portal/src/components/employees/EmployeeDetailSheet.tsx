@@ -110,7 +110,7 @@ export function EmployeeDetailSheet({
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <dl className="mt-1">
-            <DetailRow label="Employee ID" value={employee.employeeId} />
+            <DetailRow label="Student ID" value={employee.employeeId} />
             <DetailRow
               label="Status"
               value={isLeft ? "Inactive" : "Active"}
@@ -155,13 +155,13 @@ export function EmployeeDetailSheet({
                 Revoke employee
               </LoadingButton>
               <p className="mt-2 text-xs leading-relaxed text-text-muted">
-                Stops face login and removes admin if any. Employee ID is kept
+                Stops face login and removes admin if any. Student ID is kept
                 for history.
               </p>
             </div>
           ) : (
             <p className="mt-4 text-xs leading-relaxed text-text-muted">
-              Face login stays blocked. Employee ID is kept for history.
+              Face login stays blocked. Student ID is kept for history.
             </p>
           )}
         </div>

@@ -82,8 +82,8 @@ export function EmployeesPanel({
             ) : null}
             .{" "}
             {isLeft
-              ? "Employee ID is kept for history; face login stays blocked."
-              : "Revoke stops face login and removes admin if any — Employee ID stays in the database."}
+              ? "Student ID is kept for history; face login stays blocked."
+              : "Revoke stops face login and removes admin if any — Student ID stays in the database."}
           </p>
         </div>
         <span className="rounded-full bg-border/80 px-2.5 py-0.5 text-xs font-semibold text-text">
@@ -123,7 +123,7 @@ export function EmployeesPanel({
           className="rounded-lg border border-border bg-surface px-3 py-2.5 text-base text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           value={searchInput}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Employee ID"
+          placeholder="Student ID"
           autoComplete="off"
         />
       </label>

@@ -100,7 +100,7 @@ export function GrantAdminForm({
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
         <label className="flex flex-col gap-1.5 text-sm font-medium text-text">
-          Employee ID
+          Student ID
           <input
             className="h-11 rounded-xl border border-border/80 bg-surface px-3.5 text-base text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-background disabled:opacity-60"
             value={employeeId}

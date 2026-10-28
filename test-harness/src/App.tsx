@@ -10,20 +10,18 @@ import {
 } from "@ascentia/face-auth-sdk";
 import { BRAND, BRAND_DERIVED } from "./brandTheme";
 
+const BRAND_NAME = "GNE ATTENDANCE PAGE";
+const BRAND_LOGO_SRC = "/brand/gne-logo.png";
+
 /**
- * Mendix integration stand-in.
- *
- * Mendix page: Employee ID + Authenticate only.
- * SDK: camera, blink, capture, backend verify, Register overlay when not enrolled.
+ * Kiosk attendance page — Student ID + Authenticate.
  */
 export function App() {
   const sdkRef = useRef<FaceAuthSDK | null>(null);
-  const [employeeId, setEmployeeId] = useState("EMP003");
+  const [studentId, setStudentId] = useState("");
   const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState<CapturePhase>("idle");
-  const [status, setStatus] = useState(
-    "Enter Employee ID and tap Authenticate. If not enrolled, SDK shows Employee Register or Admin Kiosk Login.",
-  );
+  const [status, setStatus] = useState("");
   const [authResult, setAuthResult] = useState<MendixAuthenticateResult | null>(
     null,
   );
@@ -40,7 +38,6 @@ export function App() {
       apiBaseUrl,
       title: "Face authentication",
       onPhaseChange: setPhase,
-      // Do not clear busy here — camera closes before authenticate/register finishes.
     });
     sdkRef.current = sdk;
 
@@ -57,16 +54,16 @@ export function App() {
       return;
     }
 
-    const id = employeeId.trim();
+    const id = studentId.trim();
     if (!id) {
-      setStatus("Employee ID is required.");
+      setStatus("Student ID is required.");
       setAuthResult(null);
       setRegisterResult(null);
       return;
     }
 
     if (!apiBaseUrl?.trim()) {
-      setStatus("Configure VITE_API_BASE_URL (Debian face-auth API origin).");
+      setStatus("API is not configured.");
       setAuthResult(null);
       setRegisterResult(null);
       return;
@@ -75,7 +72,7 @@ export function App() {
     setBusy(true);
     setAuthResult(null);
     setRegisterResult(null);
-    setStatus("SDK — camera, blink, capture, then POST /authenticate…");
+    setStatus("Opening camera…");
 
     try {
       const outcome = await sdk.authenticateOrRegister(id);
@@ -85,9 +82,7 @@ export function App() {
           employeeId: outcome.employeeId,
           authenticated: true,
         });
-        setStatus(
-          "authenticated: true — Mendix may start its login session / navigation.",
-        );
+        setStatus("Authenticated successfully.");
         return;
       }
 
@@ -96,24 +91,20 @@ export function App() {
           employeeId: outcome.employeeId,
           authenticated: false,
         });
-        setStatus(
-          "authenticated: false — face did not match enrollment. Mendix denies login.",
-        );
+        setStatus("Face did not match. Access denied.");
         return;
       }
 
       if (outcome.outcome === "registered") {
         setRegisterResult(outcome.registration);
         setStatus(
-          `${outcome.registration.message} (requestId: ${outcome.registration.requestId}, status: ${outcome.registration.status})`,
+          `${outcome.registration.message} (status: ${outcome.registration.status})`,
         );
         return;
       }
 
       if (outcome.outcome === "admin_kiosk_session_completed") {
-        setStatus(
-          "Admin kiosk session ended — workers enrolled at kiosk are ACTIVE immediately.",
-        );
+        setStatus("Admin enrollment session completed.");
         return;
       }
     } catch (error) {
@@ -126,7 +117,7 @@ export function App() {
         error instanceof Error &&
         (error as Error & { code?: string }).code === "CANCELLED"
       ) {
-        setStatus("Capture or registration cancelled.");
+        setStatus("Cancelled.");
       } else {
         const message =
           error instanceof Error ? error.message : "Authentication failed.";
@@ -140,24 +131,27 @@ export function App() {
   return (
     <div style={styles.page}>
       <main style={styles.card}>
-        <p style={styles.eyebrow}>Face Auth · Mendix integration sample</p>
-        <h1 style={styles.title}>Host page stand-in</h1>
-        <p style={styles.copy}>
-          Mendix: Employee ID + Authenticate only. If not enrolled, SDK opens a
-          choice overlay — Employee Register (Path A, pending approval) or Admin
-          Kiosk Login (Path B, plant admin enrolls workers with fresh capture).
-        </p>
+        <header style={styles.header}>
+          <img
+            src={BRAND_LOGO_SRC}
+            alt={BRAND_NAME}
+            width={143}
+            height={200}
+            style={styles.logo}
+          />
+          <h1 style={styles.title}>{BRAND_NAME}</h1>
+        </header>
 
         <form style={styles.form} onSubmit={onAuthenticate}>
-          <label style={styles.label} htmlFor="employee-id">
-            Employee ID <span style={styles.hint}>(from Mendix)</span>
+          <label style={styles.label} htmlFor="student-id">
+            Student ID
           </label>
           <input
-            id="employee-id"
+            id="student-id"
             style={styles.input}
-            value={employeeId}
-            onChange={(event) => setEmployeeId(event.target.value)}
-            placeholder="e.g. EMP003 (employee, no enrollment)"
+            value={studentId}
+            onChange={(event) => setStudentId(event.target.value)}
+            placeholder="Enter Student ID"
             autoComplete="off"
             disabled={busy}
           />
@@ -175,24 +169,21 @@ export function App() {
           </button>
         </form>
 
-        <p style={styles.meta}>
-          Capture phase: {phase}
-          {apiBaseUrl ? ` · API ${apiBaseUrl}` : " · API not configured"}
-        </p>
-
         {authResult && (
           <div
             style={{
               ...styles.resultBadge,
-              ...(authResult.authenticated ? styles.resultSuccess : styles.resultDenied),
+              ...(authResult.authenticated
+                ? styles.resultSuccess
+                : styles.resultDenied),
             }}
             role="status"
             aria-live="polite"
           >
             <strong>
-              {authResult.authenticated ? "authenticated: true" : "authenticated: false"}
+              {authResult.authenticated ? "Authenticated" : "Denied"}
             </strong>
-            <span>employeeId: {authResult.employeeId}</span>
+            <span>Student ID: {authResult.employeeId}</span>
           </div>
         )}
 
@@ -205,33 +196,16 @@ export function App() {
             role="status"
             aria-live="polite"
           >
-            <strong>registration: {registerResult.status}</strong>
-            <span>employeeId: {registerResult.employeeId}</span>
-            <span>requestId: {registerResult.requestId}</span>
+            <strong>Registration: {registerResult.status}</strong>
+            <span>Student ID: {registerResult.employeeId}</span>
           </div>
         )}
 
-        <p style={styles.status}>{status}</p>
-
-        <section style={styles.integrationBox}>
-          <p style={styles.integrationTitle}>Mendix wiring with custom API base URL (reference)</p>
-          <pre style={styles.integrationCode}>{`import { createFaceAuthSDK } from "@ascentia/face-auth-sdk";
-
-const sdk = createFaceAuthSDK({
-  apiBaseUrl: "${apiBaseUrl ?? "https://face-auth-ascentia.onrender.com"}",
-  mountNode: document.getElementById("face-auth-root"),
-});
-
-const outcome = await sdk.authenticateOrRegister(employeeId);
-if (outcome.outcome === "authenticated") {
-  // Mendix login session
-} else if (outcome.outcome === "registered") {
-  // PENDING — wait for admin portal approve
-} else if (outcome.outcome === "admin_kiosk_session_completed") {
-  // Path B — admin finished batch enroll at kiosk
-}
-await sdk.destroy();`}</pre>
-        </section>
+        {(status || phase !== "idle") && (
+          <p style={styles.status} role="status" aria-live="polite">
+            {status || (busy ? `Capture: ${phase}` : "")}
+          </p>
+        )}
       </main>
     </div>
   );
@@ -251,53 +225,53 @@ const styles: Record<string, CSSProperties> = {
     color: BRAND.text,
   },
   card: {
-    width: "min(480px, 100%)",
+    width: "min(420px, 100%)",
     display: "flex",
     flexDirection: "column",
-    gap: 14,
+    gap: 16,
+    padding: "28px 24px",
+    borderRadius: 16,
+    background: BRAND_DERIVED.panel,
+    border: `1px solid ${BRAND.border}`,
+    boxShadow: BRAND_DERIVED.panelShadow,
   },
-  eyebrow: {
-    margin: 0,
-    fontSize: 12,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    color: BRAND.primary,
-    fontWeight: 600,
+  header: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: 12,
+    textAlign: "center",
+  },
+  logo: {
+    height: 88,
+    width: "auto",
+    objectFit: "contain",
   },
   title: {
     margin: 0,
-    fontSize: 32,
-    lineHeight: 1.1,
-    fontWeight: 650,
+    fontSize: 22,
+    lineHeight: 1.2,
+    fontWeight: 700,
+    letterSpacing: "0.02em",
     color: BRAND.text,
-  },
-  copy: {
-    margin: 0,
-    fontSize: 15,
-    lineHeight: 1.5,
-    color: BRAND_DERIVED.textMuted,
   },
   form: {
     display: "flex",
     flexDirection: "column",
     gap: 10,
-    marginTop: 8,
+    marginTop: 4,
   },
   label: {
     fontSize: 13,
     fontWeight: 600,
     color: BRAND.text,
   },
-  hint: {
-    fontWeight: 400,
-    color: BRAND_DERIVED.textMuted,
-  },
   input: {
     border: `1px solid ${BRAND.border}`,
     borderRadius: 8,
     padding: "12px 14px",
     fontSize: 16,
-    background: BRAND_DERIVED.panel,
+    background: BRAND.background,
     color: BRAND.text,
   },
   primary: {
@@ -308,12 +282,6 @@ const styles: Record<string, CSSProperties> = {
     fontWeight: 600,
     background: BRAND.primary,
     color: "#fff",
-  },
-  meta: {
-    margin: 0,
-    fontSize: 12,
-    color: BRAND_DERIVED.textMuted,
-    wordBreak: "break-all",
   },
   resultBadge: {
     display: "flex",
@@ -342,29 +310,7 @@ const styles: Record<string, CSSProperties> = {
     margin: 0,
     fontSize: 14,
     color: BRAND_DERIVED.textMuted,
-    minHeight: 40,
-  },
-  integrationBox: {
-    marginTop: 4,
-    padding: "12px 14px",
-    borderRadius: 8,
-    background: BRAND.background,
-    border: `1px solid ${BRAND.border}`,
-  },
-  integrationTitle: {
-    margin: "0 0 8px",
-    fontSize: 12,
-    fontWeight: 600,
-    textTransform: "uppercase",
-    letterSpacing: "0.06em",
-    color: BRAND_DERIVED.textMuted,
-  },
-  integrationCode: {
-    margin: 0,
-    fontSize: 12,
-    lineHeight: 1.5,
-    overflowX: "auto",
-    fontFamily: "ui-monospace, monospace",
-    color: BRAND.text,
+    minHeight: 20,
+    textAlign: "center",
   },
 };

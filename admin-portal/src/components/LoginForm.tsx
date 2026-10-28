@@ -23,7 +23,7 @@ export function LoginForm({ busy, error, notice, onSubmit }: LoginFormProps) {
     <div className="login-screen flex min-h-screen items-center justify-center bg-white px-4 py-10 sm:px-6 sm:py-12">
       <div className="w-full max-w-[20rem] sm:max-w-[24rem]">
         <header className="mb-8 w-full sm:mb-10">
-          <BrandLogo size="lg" productLabel="Admin Portal" />
+          <BrandLogo size="lg" />
         </header>
 
         {notice ? (
@@ -40,14 +40,14 @@ export function LoginForm({ busy, error, notice, onSubmit }: LoginFormProps) {
             htmlFor="admin-employee-id"
             className="flex flex-col gap-1.5 text-sm font-medium text-text"
           >
-            Employee ID
+            Student ID
             <input
               id="admin-employee-id"
               name="employeeId"
               className="h-11 w-full rounded-lg border border-border bg-background px-3.5 text-base text-text outline-none transition placeholder:text-text-muted/70 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
               value={employeeId}
               onChange={(event) => setEmployeeId(event.target.value)}
-              placeholder="Enter Employee ID"
+              placeholder="Enter Student ID"
               autoComplete="username"
               spellCheck={false}
               disabled={busy}

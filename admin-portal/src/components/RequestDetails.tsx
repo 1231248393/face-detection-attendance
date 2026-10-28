@@ -132,7 +132,7 @@ export function RequestDetails({
       <dl className="mt-5 grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl bg-secondary px-3.5 py-3">
           <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-text-muted">
-            Employee ID
+            Student ID
           </dt>
           <dd className="mt-1 text-sm font-semibold text-text">{item.employeeId}</dd>
         </div>

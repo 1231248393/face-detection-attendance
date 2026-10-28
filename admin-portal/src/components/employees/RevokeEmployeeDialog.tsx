@@ -39,7 +39,7 @@ export function RevokeEmployeeDialog({
           <span className="font-medium text-text">{employee.employeeId}</span>
           . This will set the employee inactive, revoke their face enrollment,
           and ungrant admin access if they have it. Face login will fail.
-          History is kept — the Employee ID is not deleted.
+          History is kept — the Student ID is not deleted.
         </p>
 
         <label className="mt-4 flex flex-col gap-1.5 text-sm font-medium text-text">

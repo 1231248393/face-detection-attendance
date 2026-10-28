@@ -160,7 +160,7 @@ export function AuditFilters({
           className="rounded-xl border border-border bg-surface px-3 py-2.5 text-base text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 md:rounded-lg"
           value={searchInput}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Actor or employee ID"
+          placeholder="Actor or student ID"
           autoComplete="off"
           inputMode="search"
         />

@@ -825,7 +825,7 @@ export async function previewGrantTarget(
   if (!normalized) {
     throw new AdminApiClientError(
       {
-        detail: "Employee ID is required.",
+        detail: "Student ID is required.",
         code: "INVALID_CREDENTIALS",
       },
       400,
@@ -853,7 +853,7 @@ export async function grantPlantAdmin(
   if (!employeeId || !password) {
     throw new AdminApiClientError(
       {
-        detail: "Employee ID and password are required.",
+        detail: "Student ID and password are required.",
         code: "INVALID_CREDENTIALS",
       },
       400,

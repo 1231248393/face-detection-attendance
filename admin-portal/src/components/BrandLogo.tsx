@@ -1,11 +1,7 @@
 import clsx from "clsx";
 
-/** Full wordmark — login and expanded chrome. */
-export const BRAND_LOGO_SRC = "/brand/ascentia-labs-logo.png";
-/** Chain mark only — collapsed rail and tight headers. */
-export const BRAND_MARK_SRC = "/brand/ascentia-labs-mark.png";
-
-export const BRAND_NAME = "Ascentia Labs";
+export const BRAND_LOGO_SRC = "/brand/gne-logo.png";
+export const BRAND_NAME = "GNE ATTENDANCE PAGE";
 
 export type BrandLogoProps = {
   /** Visual scale of the mark */
@@ -21,25 +17,26 @@ export type BrandLogoProps = {
   productLabel?: string;
 };
 
-/**
- * Wide lockup (~6:1) must be width-capped, not height-capped, or it overflows
- * the login card and sidebar on mobile. Mark is near-square — height is fine.
- */
-const lockupClass = {
-  sm: "h-auto w-full max-h-8 max-w-[10rem] sm:max-h-9 sm:max-w-[11.5rem]",
-  md: "h-auto w-full max-h-9 max-w-full sm:max-h-10 lg:max-h-11",
-  lg: "h-auto w-full max-h-10 max-w-full sm:max-h-12 md:max-h-14",
+const lockupImgClass = {
+  sm: "h-12 w-auto sm:h-14",
+  md: "h-14 w-auto sm:h-16",
+  lg: "h-20 w-auto sm:h-24",
 } as const;
 
-const markClass = {
-  sm: "h-7 w-auto sm:h-8",
-  md: "h-8 w-auto 2xl:h-9",
-  lg: "h-10 w-auto sm:h-11",
+const markImgClass = {
+  sm: "h-8 w-auto",
+  md: "h-9 w-auto",
+  lg: "h-11 w-auto",
+} as const;
+
+const textClass = {
+  sm: "text-sm font-bold tracking-tight sm:text-base",
+  md: "text-base font-bold tracking-tight sm:text-lg",
+  lg: "text-lg font-bold tracking-tight sm:text-xl",
 } as const;
 
 /**
- * Ascentia Labs brand — login hero and dashboard chrome.
- * Assets: public/brand/ascentia-labs-logo.png + ascentia-labs-mark.png
+ * GNE ATTENDANCE PAGE brand — college mark + product name.
  */
 export function BrandLogo({
   size = "md",
@@ -50,33 +47,41 @@ export function BrandLogo({
   productLabel,
 }: BrandLogoProps) {
   const isMark = variant === "mark";
-  const src = isMark ? BRAND_MARK_SRC : BRAND_LOGO_SRC;
-  const imgClass = clsx(
-    "object-contain",
-    isMark ? markClass[size] : lockupClass[size],
-    !isMark && align === "start" && "object-left",
-  );
 
   const image = (
     <img
-      src={src}
+      src={BRAND_LOGO_SRC}
       alt={BRAND_NAME}
-      width={isMark ? 98 : 506}
-      height={isMark ? 80 : 84}
+      width={143}
+      height={200}
       decoding="async"
-      className={clsx(imgClass, isMark ? "shrink-0" : "min-w-0")}
+      className={clsx(
+        "shrink-0 object-contain",
+        isMark ? markImgClass[size] : lockupImgClass[size],
+      )}
     />
   );
+
+  if (isMark) {
+    return (
+      <div className={clsx("flex shrink-0 items-center justify-center", className)}>
+        {image}
+      </div>
+    );
+  }
 
   if (layout === "inline") {
     return (
       <div className={clsx("flex min-w-0 items-center gap-2 sm:gap-3", className)}>
         {image}
-        {productLabel ? (
-          <p className="truncate text-sm font-semibold tracking-tight text-text">
-            {productLabel}
-          </p>
-        ) : null}
+        <div className="min-w-0">
+          <p className={clsx("truncate text-text", textClass[size])}>{BRAND_NAME}</p>
+          {productLabel ? (
+            <p className="truncate text-xs font-medium tracking-wide text-text-muted">
+              {productLabel}
+            </p>
+          ) : null}
+        </div>
       </div>
     );
   }
@@ -84,15 +89,15 @@ export function BrandLogo({
   return (
     <div
       className={clsx(
-        "flex min-w-0 flex-col",
+        "flex min-w-0 flex-col gap-2",
         align === "start" ? "items-start text-left" : "items-center text-center",
-        !isMark && "w-full",
         className,
       )}
     >
       {image}
+      <p className={clsx("min-w-0 text-text", textClass[size])}>{BRAND_NAME}</p>
       {productLabel ? (
-        <p className="mt-2 text-xs font-medium tracking-wide text-text-muted sm:mt-3 sm:text-sm">
+        <p className="text-xs font-medium tracking-wide text-text-muted sm:text-sm">
           {productLabel}
         </p>
       ) : null}

@@ -103,7 +103,7 @@ export function PlantAdminDetailSheet({
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <dl className="mt-1">
-            <DetailRow label="Employee ID" value={admin.employeeId} />
+            <DetailRow label="Student ID" value={admin.employeeId} />
             <DetailRow
               label="Role"
               value={admin.role.replace(/_/g, " ")}

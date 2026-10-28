@@ -138,12 +138,12 @@ export function AuthLogFilters({
         </label>
 
         <label className="flex min-w-0 flex-col gap-1.5 text-sm font-medium text-text">
-          Employee ID
+          Student ID
           <input
             className="rounded-xl border border-border bg-surface px-3 py-2.5 text-base text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 md:rounded-lg md:text-sm"
             value={searchInput}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Employee ID"
+            placeholder="Student ID"
             autoComplete="off"
             inputMode="search"
           />

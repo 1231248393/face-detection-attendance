@@ -146,7 +146,7 @@ export function AuditEventDialog({
         ) : null}
         <DetailRow label="Subject" value={auditSubject(item)} />
         {employeeId ? (
-          <DetailRow label="Employee ID" value={employeeId} />
+          <DetailRow label="Student ID" value={employeeId} />
         ) : null}
         {reason ? <DetailRow label="Reason" value={reason} /> : null}
         {item.action === "REJECT" && imageDeleted ? (

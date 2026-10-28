@@ -127,7 +127,7 @@ export function EmployeesTable({
         <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
           <thead className="border-b border-border bg-background text-xs font-semibold uppercase tracking-wide text-text-muted">
             <tr>
-              <th className="px-4 py-3 font-semibold">Employee ID</th>
+              <th className="px-4 py-3 font-semibold">Student ID</th>
               {isLeft ? (
                 <>
                   <th className="px-4 py-3 font-semibold">Inactive</th>

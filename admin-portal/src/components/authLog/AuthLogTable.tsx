@@ -154,7 +154,7 @@ export function AuthLogTable({
           <thead className="border-b border-border bg-background text-xs font-semibold uppercase tracking-wide text-text-muted">
             <tr>
               <th className="px-4 py-3 font-semibold">When</th>
-              <th className="px-4 py-3 font-semibold">Employee ID</th>
+              <th className="px-4 py-3 font-semibold">Student ID</th>
               <th className="px-4 py-3 font-semibold">Result</th>
               <th className="px-4 py-3 font-semibold">Reason</th>
               <th className="px-4 py-3 font-semibold">Match</th>

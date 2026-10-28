@@ -129,7 +129,7 @@ export function PlantAdminsTable({
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-border bg-background text-left text-xs font-semibold uppercase tracking-wide text-text-muted">
-              <th className="px-4 py-3">Employee ID</th>
+              <th className="px-4 py-3">Student ID</th>
               <th className="px-4 py-3">Role</th>
               <th className="px-4 py-3">Granted</th>
               <th className="px-4 py-3 text-right">Actions</th>

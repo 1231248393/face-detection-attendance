@@ -594,18 +594,12 @@ export function DashboardSidebar({
               {/* Mobile drawer — full wordmark, width-capped */}
               <div className="lg:hidden">
                 <BrandLogo size="md" align="start" />
-                <p className="mt-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary">
-                  Admin Portal
-                </p>
               </div>
 
-              {/* Desktop expanded wordmark / collapsed chain mark */}
+              {/* Desktop expanded wordmark / collapsed mark */}
               {!collapsed ? (
                 <div className="hidden min-w-0 lg:block">
                   <BrandLogo size="md" align="start" />
-                  <p className="mt-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-primary">
-                    Admin Portal
-                  </p>
                 </div>
               ) : (
                 <div className="hidden lg:flex lg:justify-center">

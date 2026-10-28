@@ -56,7 +56,7 @@ export function AuthLogDetailSheet({ item, onClose }: AuthLogDetailSheetProps) {
 
   const body = (
     <dl>
-      <DetailRow label="Employee ID" value={item.employeeId} />
+      <DetailRow label="Student ID" value={item.employeeId} />
       <DetailRow label="Result" value={success ? "Success" : "Failed"} />
       <DetailRow label="Reason" value={item.reasonLabel} />
       <DetailRow label="Reason code" value={String(item.reasonCode)} />
