@@ -128,7 +128,7 @@ export function usePlantEmployees({
       reason: string;
     }) => revokePlantEmployee(token!, employeeId, workspacePlantId!, reason),
     onSuccess: async (result) => {
-      toast.success("Employee revoked", result.message);
+      toast.success("Student revoked", result.message);
       if (token && workspacePlantId) {
         await queryClient.invalidateQueries({
           queryKey: [...adminQueryKeys.all, "employees", token, workspacePlantId],

@@ -58,7 +58,7 @@ export function EmployeesPanel({
     return (
       <div className="rounded-xl border border-dashed border-border bg-surface px-6 py-12 text-center text-sm leading-relaxed text-text-muted">
         Select a plant workspace (header toggle) to list and revoke enrolled
-        workers for that plant.
+        students for that plant.
       </div>
     );
   }
@@ -69,11 +69,11 @@ export function EmployeesPanel({
     <div className="space-y-4">
       <div className="mb-1 flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-xl">
-          <h2 className="text-lg font-semibold text-text">Employees</h2>
+          <h2 className="text-lg font-semibold text-text">Students</h2>
           <p className="mt-1 text-sm leading-relaxed text-text-muted">
             {isLeft
-              ? "Inactive / revoked workers"
-              : "Active enrolled workers"}
+              ? "Inactive / revoked students"
+              : "Active enrolled students"}
             {workspaceLabel ? (
               <>
                 {" "}
@@ -94,7 +94,7 @@ export function EmployeesPanel({
       <div
         className="inline-flex rounded-lg border border-border bg-background p-1"
         role="tablist"
-        aria-label="Employee roster"
+        aria-label="Student roster"
       >
         {ROSTER_TABS.map((tab) => (
           <button

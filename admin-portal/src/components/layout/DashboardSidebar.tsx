@@ -19,7 +19,8 @@ export type DashboardTab =
   | "admins"
   | "audit"
   | "authLog"
-  | "employees";
+  | "employees"
+  | "lectures";
 
 export type SidebarNavItem = {
   id: DashboardTab;
@@ -164,6 +165,23 @@ function IconBuilding({ className }: { className?: string }) {
   );
 }
 
+function IconCalendar({ className }: { className?: string }) {
+  return (
+    <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="16"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function IconPanelLeft({ className }: { className?: string }) {
   return (
     <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -209,6 +227,7 @@ export const sidebarIcons = {
   audit: <IconHistory />,
   authLog: <IconAuthLog />,
   plants: <IconBuilding />,
+  lectures: <IconCalendar />,
 };
 
 function isAuditSectionTab(tab: DashboardTab): boolean {
@@ -340,10 +359,10 @@ function AuditLogNav({
             style={{ top: flyoutPos.top, left: flyoutPos.left }}
           >
             <span
-              className="absolute top-1/2 -left-1.5 z-0 h-3 w-3 -translate-y-1/2 rotate-45 bg-secondary"
+              className="absolute top-1/2 -left-1.5 z-0 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-border bg-surface"
               aria-hidden
             />
-            <div className="relative z-10 min-w-[12.75rem] max-w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl bg-secondary py-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.45)] ring-1 ring-primary/20">
+            <div className="relative z-10 min-w-[12.75rem] max-w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-surface py-1.5 shadow-[0_16px_48px_rgba(11,31,51,0.12)] ring-1 ring-primary/15">
               <ul className="flex flex-col">
                 {options.map((option) => {
                   const selected = activeTab === option.id;
@@ -356,8 +375,8 @@ function AuditLogNav({
                         className={clsx(
                           "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-semibold transition",
                           selected
-                            ? "bg-white/12 text-white"
-                            : "text-white/90 hover:bg-white/10 hover:text-white",
+                            ? "bg-primary/10 text-primary"
+                            : "text-text hover:bg-background",
                         )}
                       >
                         <span
@@ -392,7 +411,7 @@ function AuditLogNav({
           collapsed ? "justify-center px-2 py-2.5" : "gap-3 px-3 py-2.5",
           parentActive || open
             ? "bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgba(0,174,239,0.28)]"
-            : "text-text-muted hover:bg-white/5 hover:text-text",
+            : "text-text-muted hover:bg-background hover:text-text",
         )}
       >
         <span
@@ -496,7 +515,7 @@ function NavButton({
         collapsed ? "justify-center px-2 py-2.5" : "gap-3 px-3 py-2.5",
         active
           ? "bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgba(0,174,239,0.28)]"
-          : "text-text-muted hover:bg-white/5 hover:text-text",
+          : "text-text-muted hover:bg-background hover:text-text",
       )}
     >
       <span

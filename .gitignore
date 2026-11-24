@@ -63,3 +63,37 @@ backend/models/*.download
 # Dev enroll test photos — never commit biometrics
 backend/testing/dev-enroll/sample-images/*
 !backend/testing/dev-enroll/sample-images/.gitkeep
+
+# FACE_DETECTION_LOCAL_FILES
+
+# Python virtual environments
+**/.venv/
+**/.venv-*/
+**/.venv.*/
+**/venv/
+
+# Node dependencies
+**/node_modules/
+
+# Local secrets
+.env
+.env.*
+!*.env.example
+!**/.env.example
+!**/.env.*.example
+
+# Generated files
+**/__pycache__/
+**/.pytest_cache/
+**/logs/
+*.log
+*.backup
+**/dist/
+**/build/
+**/coverage/
+
+# Personal biometric test data
+**/sample-images/*
+**/captures/*
+**/recordings/*
+**/biometric-data/*

@@ -56,6 +56,8 @@ export const AdminPermission = {
   /** Dedicated Auth Log tab — LOGIN attempts only (not compliance Audit). */
   AUTH_LOG_VIEW: "AUTH_LOG_VIEW",
   EMPLOYEE_REVOKE: "EMPLOYEE_REVOKE",
+  /** Class timetable + lecture check-in/check-out attendance. */
+  LECTURE_ATTENDANCE_VIEW: "LECTURE_ATTENDANCE_VIEW",
 } as const;
 
 export type AdminPermissionCode =
@@ -157,6 +159,11 @@ export function canViewAuditEnrollmentImage(session: AdminSession): boolean {
  */
 export function canRevokeEmployees(session: AdminSession): boolean {
   return hasPermission(session, AdminPermission.EMPLOYEE_REVOKE);
+}
+
+/** UI gate for Lecture Attendance tab (D3ECB timetable + check-in/out). */
+export function canViewLectureAttendance(session: AdminSession): boolean {
+  return hasPermission(session, AdminPermission.LECTURE_ATTENDANCE_VIEW);
 }
 
 /**
@@ -1197,6 +1204,160 @@ export async function revokePlantEmployee(
         reason: trimmedReason,
       }),
     },
+    token,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Lecture attendance (D3ECB timetable — 1hr L/T, 2hr labs)
+// ---------------------------------------------------------------------------
+
+export type AcademicClassItem = {
+  classId: string;
+  classCode: string;
+  className: string;
+  plantId: string;
+};
+
+export type TimetableSlotItem = {
+  slotId: string;
+  dayOfWeek: number;
+  dayLabel: string;
+  periodStart: number;
+  periodEnd: number;
+  durationHours: number;
+  subjectCode: string;
+  subjectName: string;
+  sessionType: "L" | "P" | "T";
+  batchCode: string | null;
+  teacherCode: string;
+  roomCode: string;
+  startsAtLocal: string;
+  endsAtLocal: string;
+};
+
+export type WeeklyTimetableResult = {
+  classId: string;
+  classCode: string;
+  className: string;
+  periodSchedule: Array<{
+    period: number;
+    label: string;
+    startsAtLocal: string;
+    endsAtLocal: string;
+    durationHours: number;
+  }>;
+  slots: TimetableSlotItem[];
+};
+
+export type LectureSessionItem = {
+  slotId: string;
+  sessionDate: string;
+  dayLabel: string;
+  periodStart: number;
+  periodEnd: number;
+  durationHours: number;
+  subjectCode: string;
+  subjectName: string;
+  sessionType: "L" | "P" | "T";
+  batchCode: string | null;
+  teacherCode: string;
+  roomCode: string;
+  startsAt: string;
+  endsAt: string;
+  presentCount: number;
+  incompleteCount: number;
+  totalMarked: number;
+};
+
+export type AttendanceStatus =
+  | "PRESENT"
+  | "LATE"
+  | "INCOMPLETE"
+  | "ABSENT";
+
+export type AttendanceRowItem = {
+  attendanceId: string;
+  employeeId: string;
+  checkInAt: string | null;
+  checkOutAt: string | null;
+  durationMinutes: number | null;
+  status: AttendanceStatus;
+};
+
+export type LectureAttendanceResult = {
+  slotId: string;
+  sessionDate: string;
+  subjectCode: string;
+  subjectName: string;
+  sessionType: "L" | "P" | "T";
+  batchCode: string | null;
+  teacherCode: string;
+  roomCode: string;
+  durationHours: number;
+  startsAt: string;
+  endsAt: string;
+  summary: Record<string, number>;
+  rows: AttendanceRowItem[];
+};
+
+export async function listAcademicClasses(
+  token: string,
+  plantId: string,
+): Promise<AcademicClassItem[]> {
+  const trimmedPlant = requirePlantId(plantId);
+  const raw = await requestJson<{ classes: AcademicClassItem[] }>(
+    `/admin/classes?plantId=${encodeURIComponent(trimmedPlant)}`,
+    { method: "GET" },
+    token,
+  );
+  return raw.classes ?? [];
+}
+
+export async function getWeeklyTimetable(
+  token: string,
+  plantId: string,
+  classId: string,
+): Promise<WeeklyTimetableResult> {
+  const trimmedPlant = requirePlantId(plantId);
+  return requestJson<WeeklyTimetableResult>(
+    `/admin/classes/${encodeURIComponent(classId)}/timetable?plantId=${encodeURIComponent(trimmedPlant)}`,
+    { method: "GET" },
+    token,
+  );
+}
+
+export async function listLectureSessions(
+  token: string,
+  plantId: string,
+  classId: string,
+  sessionDate: string,
+): Promise<{ classCode: string; sessionDate: string; sessions: LectureSessionItem[] }> {
+  const trimmedPlant = requirePlantId(plantId);
+  const params = new URLSearchParams();
+  params.set("plantId", trimmedPlant);
+  params.set("date", sessionDate);
+  return requestJson(
+    `/admin/classes/${encodeURIComponent(classId)}/sessions?${params.toString()}`,
+    { method: "GET" },
+    token,
+  );
+}
+
+export async function listLectureAttendance(
+  token: string,
+  plantId: string,
+  classId: string,
+  slotId: string,
+  sessionDate: string,
+): Promise<LectureAttendanceResult> {
+  const trimmedPlant = requirePlantId(plantId);
+  const params = new URLSearchParams();
+  params.set("plantId", trimmedPlant);
+  params.set("date", sessionDate);
+  return requestJson<LectureAttendanceResult>(
+    `/admin/classes/${encodeURIComponent(classId)}/sessions/${encodeURIComponent(slotId)}/attendance?${params.toString()}`,
+    { method: "GET" },
     token,
   );
 }

@@ -27,6 +27,7 @@ import {
   canViewAudit,
   canViewAuditEnrollmentImage,
   canViewAuthLog,
+  canViewLectureAttendance,
   canRevokeEmployees,
   type AdminSession,
 } from "./api/adminApi";
@@ -43,6 +44,7 @@ import {
   type SidebarNavItem,
 } from "./components/layout/DashboardSidebar";
 import { BrandLogo } from "./components/BrandLogo";
+import { LectureAttendancePanel } from "./components/lectures/LectureAttendancePanel";
 import { LoginForm } from "./components/LoginForm";
 import { PlantWorkspaceSelector } from "./components/PlantWorkspaceSelector";
 import { PlantCatalogPanel } from "./components/plants/PlantCatalogPanel";
@@ -53,6 +55,7 @@ import { useAdminSession } from "./hooks/useAdminSession";
 import { useAuditLog } from "./hooks/useAuditLog";
 import { useAuthLog } from "./hooks/useAuthLog";
 import { useGrantAdmin } from "./hooks/useGrantAdmin";
+import { useLectureAttendance } from "./hooks/useLectureAttendance";
 import { usePlantAdmins } from "./hooks/usePlantAdmins";
 import { usePlantCatalog } from "./hooks/usePlantCatalog";
 import { usePlantEmployees } from "./hooks/usePlantEmployees";
@@ -86,7 +89,10 @@ function tabTitle(tab: DashboardTab): string {
     return "Auth audit";
   }
   if (tab === "employees") {
-    return "Employees";
+    return "Students";
+  }
+  if (tab === "lectures") {
+    return "Lecture attendance";
   }
   return "Registration review";
 }
@@ -108,7 +114,10 @@ function tabSubtitle(tab: DashboardTab): string {
     return "Kiosk face login success and failure for today. Match % when scored.";
   }
   if (tab === "employees") {
-    return "Active enrolled workers and inactive / revoked history.";
+    return "Active enrolled students and inactive / revoked history.";
+  }
+  if (tab === "lectures") {
+    return "D3ECB timetable — 1hr lectures, 2hr labs. Review check-in and check-out times.";
   }
   return "Compare the capture against offline HR, then approve or reject.";
 }
@@ -140,6 +149,7 @@ export function App() {
   const showAuditTab = session ? canViewAudit(session) : false;
   const showAuthLogTab = session ? canViewAuthLog(session) : false;
   const showEmployeesTab = session ? canRevokeEmployees(session) : false;
+  const showLecturesTab = session ? canViewLectureAttendance(session) : false;
 
   const reviewEnabled = view === "dashboard" && activeTab === "review";
   const grantEnabled =
@@ -154,6 +164,8 @@ export function App() {
     view === "dashboard" && activeTab === "authLog" && showAuthLogTab;
   const employeesEnabled =
     view === "dashboard" && activeTab === "employees" && showEmployeesTab;
+  const lecturesEnabled =
+    view === "dashboard" && activeTab === "lectures" && showLecturesTab;
 
   const queue = useRegistrationQueue({
     session,
@@ -202,6 +214,13 @@ export function App() {
     onAuthFailure: handleAuthFailure,
   });
 
+  const lectures = useLectureAttendance({
+    session,
+    workspacePlantId: workspace.workspacePlantId,
+    enabled: lecturesEnabled,
+    onAuthFailure: handleAuthFailure,
+  });
+
   const workspaceLabel = workspace.selectedPlant
     ? `${workspace.selectedPlant.plantName} (${workspace.selectedPlant.plantCode})`
     : null;
@@ -213,7 +232,8 @@ export function App() {
       activeTab === "admins" ||
       activeTab === "audit" ||
       activeTab === "authLog" ||
-      activeTab === "employees");
+      activeTab === "employees" ||
+      activeTab === "lectures");
 
   const navItems = useMemo(() => {
     const items: SidebarNavItem[] = [
@@ -223,6 +243,13 @@ export function App() {
         icon: sidebarIcons.review,
       },
     ];
+    if (showLecturesTab) {
+      items.push({
+        id: "lectures",
+        label: "Lecture Attendance",
+        icon: sidebarIcons.lectures,
+      });
+    }
     if (showGrantTab) {
       items.push({
         id: "grant",
@@ -233,7 +260,7 @@ export function App() {
     if (showEmployeesTab) {
       items.push({
         id: "employees",
-        label: "Employees",
+        label: "Students",
         icon: sidebarIcons.employees,
       });
     }
@@ -254,7 +281,13 @@ export function App() {
       });
     }
     return items;
-  }, [showAdminsTab, showEmployeesTab, showGrantTab, showPlantsTab]);
+  }, [
+    showAdminsTab,
+    showEmployeesTab,
+    showGrantTab,
+    showLecturesTab,
+    showPlantsTab,
+  ]);
 
   const auditMenuOptions = useMemo(() => {
     const options: AuditMenuOption[] = [];
@@ -440,6 +473,18 @@ export function App() {
                     spinnerTone="dark"
                     disabled={plantEmployees.busy}
                     onClick={() => void plantEmployees.refresh()}
+                    className="h-10 rounded-xl border border-border/80 bg-surface px-3.5 text-sm font-medium text-text hover:bg-secondary"
+                  >
+                    Refresh
+                  </LoadingButton>
+                ) : null}
+                {activeTab === "lectures" ? (
+                  <LoadingButton
+                    type="button"
+                    loading={lectures.loading || lectures.attendanceLoading}
+                    loadingLabel="Refreshing…"
+                    spinnerTone="dark"
+                    onClick={() => void lectures.refresh()}
                     className="h-10 rounded-xl border border-border/80 bg-surface px-3.5 text-sm font-medium text-text hover:bg-secondary"
                   >
                     Refresh
@@ -645,6 +690,25 @@ export function App() {
                   onCreate={catalog.create}
                   onUpdate={catalog.update}
                   onSetActive={catalog.setActive}
+                />
+              </main>
+            ) : null}
+
+            {activeTab === "lectures" && showLecturesTab ? (
+              <main className="rounded-[1.35rem] glass-panel p-5">
+                <LectureAttendancePanel
+                  needsPlant={lectures.needsPlant}
+                  workspaceLabel={workspaceLabel}
+                  sessionDate={lectures.sessionDate}
+                  onSessionDateChange={lectures.setSessionDate}
+                  timetable={lectures.timetable}
+                  sessions={lectures.sessions}
+                  selectedSlotId={lectures.selectedSlotId}
+                  onSelectSlot={lectures.setSelectedSlotId}
+                  selectedSession={lectures.selectedSession}
+                  attendance={lectures.attendance}
+                  loading={lectures.loading}
+                  attendanceLoading={lectures.attendanceLoading}
                 />
               </main>
             ) : null}

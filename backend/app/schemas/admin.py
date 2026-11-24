@@ -27,6 +27,10 @@ class AdminErrorCode(StrEnum):
     # Plant catalog (PLANTS_MANAGE)
     PLANT_NOT_FOUND = "PLANT_NOT_FOUND"
     PLANT_CODE_EXISTS = "PLANT_CODE_EXISTS"
+    # Lecture attendance
+    CLASS_NOT_FOUND = "CLASS_NOT_FOUND"
+    SLOT_NOT_FOUND = "SLOT_NOT_FOUND"
+    INVALID_REQUEST = "INVALID_REQUEST"
 
 
 class AdminErrorResponse(BaseModel):

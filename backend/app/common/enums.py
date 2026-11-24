@@ -66,6 +66,8 @@ class AdminPermissionCode(StrEnum):
     # Soft-revoke approved workers: INACTIVE + enrollment REVOKED (+ auto-ungrant).
     # Plant-scoped; does not hard-delete employee_id.
     EMPLOYEE_REVOKE = "EMPLOYEE_REVOKE"
+    # Class timetable + lecture check-in/check-out attendance (admin portal).
+    LECTURE_ATTENDANCE_VIEW = "LECTURE_ATTENDANCE_VIEW"
 
 
 # v1 default permission sets copied to admin_role_permissions on grant / seed.
@@ -94,6 +96,7 @@ ADMIN_ROLE_DEFAULT_PERMISSIONS: dict[AdminRoleType, frozenset[AdminPermissionCod
             AdminPermissionCode.AUDIT_VIEW,
             AdminPermissionCode.AUTH_LOG_VIEW,
             AdminPermissionCode.EMPLOYEE_REVOKE,
+            AdminPermissionCode.LECTURE_ATTENDANCE_VIEW,
         }
     ),
     AdminRoleType.SUB_ADMIN: frozenset(

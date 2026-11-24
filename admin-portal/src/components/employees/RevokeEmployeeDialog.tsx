@@ -33,11 +33,11 @@ export function RevokeEmployeeDialog({
         onSubmit={handleSubmit}
         className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl"
       >
-        <h3 className="text-lg font-semibold text-text">Revoke employee</h3>
+        <h3 className="text-lg font-semibold text-text">Revoke student</h3>
         <p className="mt-2 text-sm leading-relaxed text-text-muted">
           Soft-revoke{" "}
           <span className="font-medium text-text">{employee.employeeId}</span>
-          . This will set the employee inactive, revoke their face enrollment,
+          . This will set the student inactive, revoke their face enrollment,
           and ungrant admin access if they have it. Face login will fail.
           History is kept — the Student ID is not deleted.
         </p>

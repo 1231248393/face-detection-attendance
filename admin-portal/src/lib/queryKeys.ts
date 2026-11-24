@@ -120,4 +120,44 @@ export const adminQueryKeys = {
     ] as const,
   grantPreview: (sessionToken: string, employeeId: string) =>
     [...adminQueryKeys.all, "grant-preview", sessionToken, employeeId] as const,
+  academicClasses: (sessionToken: string, plantId: string) =>
+    [...adminQueryKeys.all, "classes", sessionToken, plantId] as const,
+  weeklyTimetable: (sessionToken: string, plantId: string, classId: string) =>
+    [
+      ...adminQueryKeys.all,
+      "timetable",
+      sessionToken,
+      plantId,
+      classId,
+    ] as const,
+  lectureSessions: (
+    sessionToken: string,
+    plantId: string,
+    classId: string,
+    sessionDate: string,
+  ) =>
+    [
+      ...adminQueryKeys.all,
+      "lecture-sessions",
+      sessionToken,
+      plantId,
+      classId,
+      sessionDate,
+    ] as const,
+  lectureAttendance: (
+    sessionToken: string,
+    plantId: string,
+    classId: string,
+    slotId: string,
+    sessionDate: string,
+  ) =>
+    [
+      ...adminQueryKeys.all,
+      "lecture-attendance",
+      sessionToken,
+      plantId,
+      classId,
+      slotId,
+      sessionDate,
+    ] as const,
 };

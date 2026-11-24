@@ -38,7 +38,7 @@ export function EmployeesTable({
   if (loading && employees.length === 0) {
     return (
       <div className="rounded-xl border border-border bg-surface px-6 py-12 text-center text-sm text-text-muted">
-        Loading employees…
+        Loading students…
       </div>
     );
   }
@@ -47,8 +47,8 @@ export function EmployeesTable({
     return (
       <div className="rounded-xl border border-dashed border-border bg-surface px-6 py-12 text-center text-sm leading-relaxed text-text-muted">
         {isLeft
-          ? "No inactive workers in this plant yet. Revoke an active employee to see them here."
-          : "No active enrolled workers in this plant. Approve a registration or enroll via kiosk first."}
+          ? "No inactive students in this plant yet. Revoke an active student to see them here."
+          : "No active enrolled students in this plant. Approve a registration or enroll via kiosk first."}
       </div>
     );
   }
@@ -175,7 +175,7 @@ export function EmployeesTable({
                         loadingLabel="…"
                         spinnerTone="danger"
                         onClick={() => onRevoke(employee)}
-                        className="rounded-lg border border-red-500/40 bg-surface px-3 py-1.5 text-sm font-medium text-red-400 hover:bg-red-950/40"
+                        className="rounded-lg border border-red-300 bg-surface px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50"
                       >
                         Revoke
                       </LoadingButton>

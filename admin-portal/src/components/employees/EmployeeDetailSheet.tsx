@@ -68,7 +68,7 @@ export function EmployeeDetailSheet({
     >
       <button
         type="button"
-        aria-label="Close employee details"
+        aria-label="Close student details"
         className={`absolute inset-0 bg-text/50 backdrop-blur-[2px] transition-opacity duration-200 ${
           entered ? "opacity-100" : "opacity-0"
         }`}
@@ -150,9 +150,9 @@ export function EmployeeDetailSheet({
                 loadingLabel="Opening…"
                 spinnerTone="danger"
                 onClick={() => onRevoke(employee)}
-                className="min-h-11 w-full rounded-xl border border-red-500/40 bg-surface px-4 py-2.5 text-sm font-semibold text-red-400 hover:bg-red-950/40"
+                className="min-h-11 w-full rounded-xl border border-red-300 bg-surface px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50"
               >
-                Revoke employee
+                Revoke student
               </LoadingButton>
               <p className="mt-2 text-xs leading-relaxed text-text-muted">
                 Stops face login and removes admin if any. Student ID is kept
