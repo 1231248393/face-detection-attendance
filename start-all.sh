@@ -2,11 +2,17 @@
 
 set -Eeuo pipefail
 
-ROOT="$HOME/face-ascentia-demo"
+ROOT="$(cd -- "$(dirname -- "$0")" && pwd)"
 LOGS="$ROOT/logs"
 
 cd "$ROOT"
 mkdir -p "$LOGS"
+
+# Create local environment files from templates on first run.
+[ -f "$ROOT/.env" ] || cp "$ROOT/.env.example" "$ROOT/.env"
+[ -f "$ROOT/backend/.env" ] || cp "$ROOT/backend/.env.example" "$ROOT/backend/.env"
+[ -f "$ROOT/admin-portal/.env" ] || cp "$ROOT/admin-portal/.env.example" "$ROOT/admin-portal/.env"
+[ -f "$ROOT/test-harness/.env" ] || cp "$ROOT/test-harness/.env.example" "$ROOT/test-harness/.env"
 
 PIDS=()
 NAMES=()
