@@ -9,7 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    port: 5174,
+    port: 5177,
     host: true,
     // ngrok free/paid hostnames (same allowlist as test-harness)
     allowedHosts: [".ngrok-free.dev", ".ngrok.io", ".ngrok.app"],
