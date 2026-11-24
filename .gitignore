@@ -97,3 +97,15 @@ backend/testing/dev-enroll/sample-images/*
 **/captures/*
 **/recordings/*
 **/biometric-data/*
+
+
+# Additional local development artifacts
+**/.venv*/
+**/venv/
+**/node_modules/
+**/.venv-local/
+**/.pytest_cache/
+**/__pycache__/
+**/logs/
+*.log
+*.backup
